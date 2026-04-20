@@ -1,0 +1,65 @@
+# Конфигурация нейронной сети для классификации изображений
+
+input_shape: [1, 1, 28, 28]
+
+layers:
+  # Входной слой: изображения 28x28 с 1 каналом (например, MNIST)
+  - type: conv2d
+    in_channels: 1
+    out_channels: 32
+    kernel_size: 3
+    stride: 1
+    padding: 1
+
+  - type: relu
+
+  - type: batchnorm2d
+    num_features: 32
+
+  - type: maxpool2d
+    kernel_size: 2
+    stride: 2
+
+  - type: conv2d
+    in_channels: 32
+    out_channels: 64
+    kernel_size: 3
+    stride: 1
+    padding: 1
+
+  - type: relu
+
+  - type: dropout
+    p: 0.25
+
+  - type: maxpool2d
+    kernel_size: 2
+    stride: 2
+
+  # Flatten перед полносвязными слоями
+  - type: flatten
+
+  # Полносвязные слои (64 * 7 * 7 = 3136 после двух pool 2x2)
+  - type: linear
+    in_features: 3136
+    out_features: 128
+    bias: true
+
+  - type: relu
+
+  - type: dropout
+    p: 0.5
+
+  # Выходной слой: 10 классов
+  - type: linear
+    in_features: 128
+    out_features: 10
+    bias: true
+
+# Параметры обучения
+training:
+  epochs: 20
+  learning_rate: 0.001
+  optimizer: adam
+  loss_function: cross_entropy
+  momentum: 0.9
