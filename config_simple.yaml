@@ -1,0 +1,41 @@
+# Простая конфигурация нейронной сети для регрессии
+
+layers:
+  # Входной слой: 10 признаков
+  - type: linear
+    in_features: 10
+    out_features: 64
+    bias: true
+
+  - type: relu
+
+  - type: batchnorm1d
+    num_features: 64
+
+  - type: dropout
+    p: 0.3
+
+  # Скрытый слой
+  - type: linear
+    in_features: 64
+    out_features: 32
+    bias: true
+
+  - type: relu
+
+  - type: dropout
+    p: 0.2
+
+  # Выходной слой: 1 значение (регрессия)
+  - type: linear
+    in_features: 32
+    out_features: 1
+    bias: true
+
+# Параметры обучения
+training:
+  epochs: 50
+  learning_rate: 0.01
+  optimizer: sgd
+  loss_function: mse
+  momentum: 0.9
